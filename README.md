@@ -96,6 +96,7 @@ graph TD
 | `agent-worker` | Consumes `maritime_anomaly_stream`, prompts the local LLM, publishes advisories to `maritime_advisory_stream` |
 | `redis` | Streams, vessel state (`vessel_state:*`), tracks (`vessel_track:*`), model store (`ml:model*`) — persisted via `./data/redis` bind mount |
 | `simulator` | Fake-fleet telemetry fallback (compose profile `sim`) |
+| `tunnel` | Cloudflare Tunnel connector (`cloudflared`) that exposes the dashboard on the tunnel's public hostname, token supplied via `.env` |
 
 ## How Detection Works
 
