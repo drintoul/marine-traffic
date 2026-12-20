@@ -1,6 +1,7 @@
 services:
   redis:
     container_name: marine-traffic-redis
+    restart: unless-stopped
     image: redis:7-alpine
     ports:
       - "${REDIS_PORT}:6379"
@@ -14,6 +15,7 @@ services:
 
   ml-engine:
     container_name: marine-traffic-ml-engine
+    restart: unless-stopped
     build: ./services/ml-engine
     ports:
       - "${ML_ENGINE_PORT}:8000"
@@ -48,6 +50,7 @@ services:
 
   agent-worker:
     container_name: marine-traffic-agent-worker
+    restart: unless-stopped
     build: ./services/agent-worker
     environment:
       - REDIS_HOST=${REDIS_HOST}
@@ -62,6 +65,7 @@ services:
 
   tunnel:
     container_name: marine-traffic-tunnel
+    restart: unless-stopped
     image: cloudflare/cloudflared:latest
     command: tunnel --no-autoupdate run
     environment:
